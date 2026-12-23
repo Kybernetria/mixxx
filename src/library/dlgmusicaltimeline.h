@@ -34,6 +34,12 @@ class DlgMusicalTimeline final : public QDialog {
     using Frame = mixxx::audio::FramePos;
     using Editor = mixxx::TimelineEditor;
     void read(bool saving);
+    void clearSuggestions();
+    bool suggestionsCurrent() const;
+    void detect();
+    void showSuggestions(mixxx::TimelineReader::Result result);
+    void review(Editor::Decision decision);
+    void usePattern();
     void status(const QString& text, bool error = false);
     void refresh();
     void updateActions();
@@ -58,6 +64,11 @@ class DlgMusicalTimeline final : public QDialog {
     TrackPointer m_track;
     std::optional<Editor> m_editor;
     mixxx::TimelineReader m_reader;
+    Timeline::Snapshot m_original;
+    mixxx::TimelineSource m_analysisSource;
+    std::vector<Timeline::Point> m_proposals;
+    std::optional<mixxx::PhraseMeter> m_pattern;
+    bool m_analyzing{false};
     bool m_busy{false};
     QUuid m_selection;
     int m_meterIndex{-1};
@@ -74,6 +85,10 @@ class DlgMusicalTimeline final : public QDialog {
     QSpinBox* m_pulses;
     QSpinBox* m_first;
     QCheckBox* m_restart;
+    QPushButton* m_detect;
+    QPushButton* m_acceptSuggestion;
+    QPushButton* m_dismissSuggestion;
+    QPushButton* m_usePattern;
     QPushButton* m_move;
     QPushButton* m_earlier;
     QPushButton* m_later;
