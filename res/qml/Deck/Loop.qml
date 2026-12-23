@@ -54,6 +54,12 @@ Rectangle {
             256,
             512
         ]
+
+        onValueChanged: {
+            if (loopEnabled.value) {
+                loopSizeRepeater.selectedIndex = nearestBeatSizeIndex(value);
+            }
+        }
     }
     Mixxx.ControlProxy {
         id: beatloopActivate
@@ -194,67 +200,36 @@ Rectangle {
         Repeater {
             id: loopSizeRepeater
 
+            readonly property int firstIndex: Math.max(0, Math.min(values.length - valueCount,
+                selectedIndex - Math.floor(valueCount / 2)))
             property int selectedIndex: 0
-            property int valueCount: Math.min(Math.max(1, parseInt((root.width - 56) / 40)), 4)
-            property list<double> values: beatloopSize.beatSizes
+            readonly property int valueCount: Math.max(1, Math.min(Math.floor((root.width - 56) / 40), count))
+            readonly property list<double> values: beatloopSize.beatSizes
 
-
-            function adjustSelectedIndex(delta){
-                loopSizeRepeater.selectedIndex = Math.min(Math.max(0, loopSizeRepeater.selectedIndex + delta), loopSizeRepeater.values.length - 1)
+            function adjustSelectedIndex(delta) {
+                selectedIndex = Math.min(Math.max(0, selectedIndex + delta), values.length - 1);
             }
 
-            function update() {
-                let values = [this.values[selectedIndex]];
-                let appendMode = values[0] <= this.values[0];
-                while (values.length < valueCount) {
-                    if (appendMode) {
-                        values.push(values[values.length - 1] * 2);
-                    } else {
-                        values = [values[0] / 2, ...values];
-                    }
-                    if (values[0] == this.values[0]) {
-                        appendMode = true;
-                    } else if (values[values.length - 1] == this.values[this.values.length - 1]) {
-                        appendMode = false;
-                    } else {
-                        appendMode = !appendMode;
-                    }
-                }
-                model = values;
-            }
+            model: 4
 
             Component.onCompleted: {
-                update();
-                selectedIndex = values.indexOf(beatloopSize.value);
-                if (selectedIndex < 0) {
-                    selectedIndex = values.indexOf(4);
-                }
+                const index = values.indexOf(beatloopSize.value);
+                selectedIndex = index < 0 ? values.indexOf(4) : index;
             }
-            onSelectedIndexChanged: update()
-            onValueCountChanged: update()
 
-            Connections {
-                function onValueChanged() {
-                    if (loopEnabled.value) {
-                        parent.selectedIndex = parent.values.indexOf(beatloopSize.value);
-                    }
-                    parent.update();
-                }
-
-                target: beatloopSize
-            }
             Skin.Button {
                 id: loopSizeOpt1Button
 
-                property double currentSize: modelData
+                readonly property double currentSize: loopSizeRepeater.values[Math.min(
+                    loopSizeRepeater.firstIndex + index, loopSizeRepeater.values.length - 1)]
                 required property int index
-                required property var modelData
 
                 activeColor: root.buttonColor
                 highlight: currentSize == beatloopSize.value && trackLoadedControl.value > 0
                 implicitHeight: 28
                 implicitWidth: 33
                 text: beatloopSize.formatBeatSize(currentSize)
+                visible: index < loopSizeRepeater.valueCount
 
                 onPressed: {
                     if (loopEnabled.value) {
