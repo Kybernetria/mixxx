@@ -1826,6 +1826,7 @@ add_library(
   src/waveform/visualsmanager.cpp
   src/waveform/vsyncthread.cpp
   src/waveform/timelinelayout.cpp
+  src/waveform/timelineoverview.cpp
   src/waveform/waveform.cpp
   src/waveform/waveformfactory.cpp
   src/waveform/waveformmarklabel.cpp
