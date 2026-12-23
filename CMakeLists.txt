@@ -1723,6 +1723,8 @@ add_library(
   src/track/taglib/trackmetadata_mp4.cpp
   src/track/taglib/trackmetadata_riff.cpp
   src/track/taglib/trackmetadata_xiph.cpp
+  src/track/musicaltimeline.cpp
+  src/track/musicaltimelinecodec.cpp
   src/track/track.cpp
   src/track/trackinfo.cpp
   src/track/trackmetadata.cpp
@@ -3014,6 +3016,7 @@ if(BUILD_TESTING)
     src/test/autodjprocessor_test.cpp
     src/test/basetrackcache_test.cpp
     src/test/beatgridtest.cpp
+    src/test/musicaltimelinetest.cpp
     src/test/beatmaptest.cpp
     src/test/beatstest.cpp
     src/test/beatstranslatetest.cpp
