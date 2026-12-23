@@ -1263,6 +1263,7 @@ add_library(
   STATIC
   EXCLUDE_FROM_ALL
   src/analyzer/analyzerbeats.cpp
+  src/analyzer/phraseboundary.cpp
   src/analyzer/phrasefeatures.cpp
   src/analyzer/phrasemeter.cpp
   src/analyzer/phrasemodel.cpp
@@ -3024,6 +3025,7 @@ if(BUILD_TESTING)
     src-mixxx-test
     src/test/analyserwaveformtest.cpp
     src/test/analyzersilence_test.cpp
+    src/test/phraseboundarytest.cpp
     src/test/phrasemetertest.cpp
     src/test/phrasemodeltest.cpp
     src/test/audiotaperpot_test.cpp

@@ -66,7 +66,7 @@ void TimelineDeck::setVisible(bool visible) {
     clear();
     if (visible && m_track) {
         const auto expected = TrackWeakPointer(m_track);
-        m_reader.start(this, m_track->getLocation(), false, [this, expected](TimelineReader::Result result) {
+        m_reader.start(this, m_track->getLocation(), TimelineReader::Request::Fingerprint, [this, expected](TimelineReader::Result result) {
             if (!m_track || expected.lock() != m_track || m_track != m_deck->getLoadedTrack()) {
                 return;
             }
